@@ -1049,7 +1049,7 @@ window.__ModuleLoader__.load({
     function ConfirmDialog(props) {
       const { t, dialog, onCancel, onConfirm } = props
       const busy = dialog.busy === true
-      const title = t('archiveConfirmTitle', { count: dialog.ids.length })
+      const title = t('archiveConfirmTitle')
       const body = t('archiveConfirmBody')
       return h(
         'div',
@@ -1071,7 +1071,7 @@ window.__ModuleLoader__.load({
               'button',
               {
                 type: 'button',
-                className: isDelete ? 'st-btn st-btn-danger' : 'st-btn st-btn-primary',
+                className: 'st-btn st-btn-danger',
                 disabled: busy,
                 onClick: onConfirm,
               },
@@ -1097,6 +1097,13 @@ window.__ModuleLoader__.load({
 
       React.useEffect(() => {
         requireServices().sessions.refresh().catch(() => {})
+      }, [])
+
+      // 每分钟重渲染一次，让相对时间跟着走（侧栏同样是 60 秒 tick）。
+      const [, setTick] = React.useState(0)
+      React.useEffect(() => {
+        const timer = setInterval(() => setTick((value) => value + 1), 60000)
+        return () => clearInterval(timer)
       }, [])
 
       React.useEffect(() => {
@@ -1428,7 +1435,6 @@ window.__ModuleLoader__.load({
       '.st-item:hover .st-item-time,.st-item:focus-within .st-item-time{display:none}',
       '.st-icon-sm{width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;padding:0;background:transparent;appearance:none;-webkit-appearance:none;color:var(--dsw-alias-label-secondary);cursor:pointer}',
       '.st-icon-sm:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2)}',
-      '.st-icon-danger:hover{color:var(--dsw-alias-state-error-primary)}',
       '.st-dot{flex:none;width:6px;height:6px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--dsw-alias-state-idle-primary);opacity:.5}',
       '.st-dot[data-state="running"]{position:relative;background:var(--dsw-alias-brand-primary);box-shadow:none;opacity:1}',
       '.st-dot[data-state="running"]::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--dsw-alias-brand-primary);animation:st-dot-ping 1.6s ease-out infinite}',
@@ -1521,6 +1527,7 @@ window.__ModuleLoader__.load({
         relativeTime,
         formatDate,
         AllSessionsPage,
+        ConfirmDialog,
       },
 
     }

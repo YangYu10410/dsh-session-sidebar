@@ -168,6 +168,16 @@ check('渲染冒烟：全部会话页不抛错', () => {
   assert.ok(tree, '应返回渲染树')
 })
 
+check('渲染冒烟：归档确认框不抛错', () => {
+  const tree = I.ConfirmDialog({
+    t: (key) => key,
+    dialog: { kind: 'archive', ids: ['s1'], busy: false, titles: ['One'] },
+    onCancel() {},
+    onConfirm() {},
+  })
+  assert.ok(tree, '应返回渲染树')
+})
+
 const sideList = {
   ids: ['s1', 's2', 's3', 's4', 's5', 's6'],
   byId: {

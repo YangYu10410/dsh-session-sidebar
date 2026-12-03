@@ -85,7 +85,7 @@ Desktop 请在 **插件 → 添加插件** 里选择本目录；`desktop` profil
 无需构建步骤。`client.js` 是未编译的经典脚本（`window.__ModuleLoader__.load`），`index.js` 是 Host 半部的空实现。
 
 ```powershell
-# 纯逻辑与渲染冒烟测试（38 条断言）
+# 纯逻辑与渲染冒烟测试（39 条断言）
 node test/run.mjs
 
 # 语法与清单自检
