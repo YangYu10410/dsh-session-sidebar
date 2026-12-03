@@ -391,8 +391,11 @@ window.__ModuleLoader__.load({
       return id
     }
 
-    /** 侧栏分组树：目录 − 已归档 − 本地隐藏；工作区顺序 + 组内最近更新，只保留仍有可见会话的分组。 */
-    function buildSidebarGroups(list, workspaceState, hiddenIds, activeId, query) {
+    /**
+     * 侧栏分组树：目录 − 已归档 − 本地隐藏；工作区顺序 + 组内最近更新，只保留仍有可见会话的分组。
+     * 空白草稿（还没发消息的新会话）照常留在侧栏，只有被 × 隐藏或归档后才消失。
+     */
+    function buildSidebarGroups(list, workspaceState, hiddenIds, query) {
       const archived = new Set((workspaceState && workspaceState.archivedSessionIds) || [])
       const hidden = new Set(hiddenIds || [])
       const phrase = String(query || '').trim().toLowerCase()
@@ -402,7 +405,6 @@ window.__ModuleLoader__.load({
         && !archived.has(row.id)
         && !hidden.has(row.id)
         && row.origin !== 'subagent'
-        && (row.blank !== true || row.id === activeId)
         && matches(row)
       const toRow = (summary) => ({
         id: summary.id,
@@ -687,8 +689,8 @@ window.__ModuleLoader__.load({
       }, [list])
 
       const groups = React.useMemo(
-        () => buildSidebarGroups(list, workspaceState, state.hidden, activeId, query),
-        [list, workspaceState, state.hidden, activeId, query],
+        () => buildSidebarGroups(list, workspaceState, state.hidden, query),
+        [list, workspaceState, state.hidden, query],
       )
       const collapsed = new Set(state.collapsed)
       const pinned = new Set(workspaceState.pinnedSessionIds || [])

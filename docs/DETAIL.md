@@ -12,7 +12,7 @@ The sidebar is a native-looking replica; `×` only hides a session from the side
 - State cues: the current session has a brand-colored left bar and a heavier title; a running session shows a pulsing brand dot and the label "Running" in place of the relative time; a pending session shows a warning dot and "Waiting"; a session that finished while you were away shows a success dot and "Finished" until you open it, then returns to the hollow dot and relative time.
 - Five rows per group by default with "Show N more sessions" and "Show less"; while searching every group expands and empty groups disappear.
 - A workspace group shows only while it has a visible session: once every session in it is hidden with `×` or archived, the whole group leaves the sidebar and returns when one of those non-blank sessions is opened from the All sessions page; blank drafts come back through New session.
-- A "New session" that has not sent a message is a blank draft: `×` only hides the draft; the next New session reuses the draft in that workspace and brings it back to the sidebar (DSH reuses blank drafts instead of creating another one).
+- A "New session" that has not sent a message is a blank draft: `×` only hides the draft; the next New session reuses the draft in that workspace and brings it back to the sidebar (DSH reuses blank drafts instead of creating another one). The draft stays in the sidebar after you switch away, until you hide it with `×`.
 - The current session is highlighted; switching to it expands its group.
 
 ### Close = local hide (never archive)

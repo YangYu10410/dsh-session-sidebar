@@ -244,20 +244,21 @@ check('buildRows：运行结束未查看的行标记 done', () => {
   const rows = I.buildRows(blankList, blankState, statuses)
   assert.equal(rows[0].done, true)
 })
-check('buildSidebarGroups：过滤归档/隐藏/子智能体/未激活空白', () => {
-  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, ['s2'], null, '')
+check('buildSidebarGroups：过滤归档/隐藏/子智能体', () => {
+  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, ['s2'], '')
   // w2 没有可见会话，空组已不再展示。
   deepEq(groups.map((group) => group.id), ['w1', '__ungrouped__'])
-  deepEq(groups[0].rows.map((row) => row.id), ['s1'])
+  // s3 是空白草稿，即使不在当前会话里也保留。
+  deepEq(groups[0].rows.map((row) => row.id), ['s3', 's1'])
   deepEq(groups[1].rows.map((row) => row.id), ['s6'])
 })
 check('buildSidebarGroups：组内会话全部隐藏时整组隐藏', () => {
-  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, ['s1', 's2', 's3', 's4', 's5'], null, '')
+  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, ['s1', 's2', 's3', 's4', 's5'], '')
   deepEq(groups.map((group) => group.id), ['__ungrouped__'])
   deepEq(groups[0].rows.map((row) => row.id), ['s6'])
 })
 check('buildSidebarGroups：组内仍有可见会话时保留分组', () => {
-  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, ['s2', 's3', 's4', 's5'], null, '')
+  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, ['s2', 's3', 's4', 's5'], '')
   deepEq(groups.map((group) => group.id), ['w1', '__ungrouped__'])
   deepEq(groups[0].rows.map((row) => row.id), ['s1'])
 })
@@ -268,23 +269,25 @@ check('buildSidebarGroups：只含归档会话的工作区也隐藏', () => {
     archivedSessionIds: ['s5'],
     pinnedSessionIds: [],
   }
-  deepEq(I.buildSidebarGroups(archivedOnlyList, onlyArchived, [], null, ''), [])
+  deepEq(I.buildSidebarGroups(archivedOnlyList, onlyArchived, [], ''), [])
 })
-check('buildSidebarGroups：只剩非激活空白会话的工作区同样隐藏', () => {
+check('buildSidebarGroups：只剩空白草稿的工作区照样显示', () => {
   const blankList = { ids: ['s3'], byId: { s3: sideList.byId.s3 } }
   const blankWorkspaces = {
     items: [{ workspaceId: 'w3', title: 'Blank', path: 'C:/w3', sessionIds: ['s3'] }],
     archivedSessionIds: [],
     pinnedSessionIds: [],
   }
-  deepEq(I.buildSidebarGroups(blankList, blankWorkspaces, [], null, ''), [])
+  const groups = I.buildSidebarGroups(blankList, blankWorkspaces, [], '')
+  deepEq(groups.map((group) => group.id), ['w3'])
+  deepEq(groups[0].rows.map((row) => row.id), ['s3'])
 })
-check('buildSidebarGroups：当前空白会话保留并排在其更新时间位置', () => {
-  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, [], 's3', '')
+check('buildSidebarGroups：空白草稿排在其更新时间位置', () => {
+  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, [], '')
   deepEq(groups[0].rows.map((row) => row.id), ['s2', 's3', 's1'])
 })
 check('buildSidebarGroups：搜索时只保留命中的分组', () => {
-  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, [], null, 'one')
+  const groups = I.buildSidebarGroups(sideList, sideWorkspaces, [], 'one')
   deepEq(groups.map((group) => group.id), ['w1'])
   deepEq(groups[0].rows.map((row) => row.id), ['s1'])
 })
