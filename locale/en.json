@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sidebar close and All sessions page",
+    "description": "A native-looking sidebar replica: × only hides a session from the sidebar (locally, no archiving); hidden non-blank sessions stay in the All sessions page (default filter: Active), while blank drafts come back through New session. The page uses a project rail and time-grouped list with archive/unarchive only; there is no delete. Workspace groups with no visible session hide themselves.",
+    "detail": "docs/DETAIL.md"
+  }
+}

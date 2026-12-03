@@ -1,0 +1,12 @@
+# 测试产物
+test/.result.txt
+test/.check.txt
+
+# 打包产物
+*.zip
+*.tgz
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+# dsh-session-sidebar bundle 层：插入插件行；UI 全部由浏览器半部承担。
+- insert:
+    - id: dsh-session-sidebar
+      name: 'dsh-session-sidebar'

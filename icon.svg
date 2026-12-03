@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Recent session tabs">
+  <rect x="4" y="8" width="56" height="48" rx="12" fill="#1082ff" opacity="0.14"/>
+  <rect x="10" y="15" width="44" height="34" rx="8" fill="none" stroke="#1082ff" stroke-width="4"/>
+  <path d="M10 27h44" stroke="#1082ff" stroke-width="4"/>
+  <rect x="18" y="35" width="16" height="5" rx="2.5" fill="#1082ff"/>
+  <path d="M42 34.5l8 8M50 34.5l-8 8" stroke="#1082ff" stroke-width="4" stroke-linecap="round"/>
+</svg>
