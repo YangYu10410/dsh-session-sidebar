@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-sidebar",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "description": "Native-looking sidebar with close-as-local-hide (no archiving), an all-sessions page with archive only, and automatic hiding of workspace groups that have no visible session.",
   "license": "MIT",
   "author": "CHX",

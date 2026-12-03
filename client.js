@@ -196,6 +196,9 @@ window.__ModuleLoader__.load({
         archivedOne: '已归档',
         unarchivedOne: '已取消归档',
         working: '处理中…',
+        runningNow: '执行中',
+        waiting: '待处理',
+        finished: '已结束',
         cancel: '取消',
         confirm: '确认',
         archivedBadge: '已归档',
@@ -240,6 +243,9 @@ window.__ModuleLoader__.load({
         archivedOne: 'Archived',
         unarchivedOne: 'Unarchived',
         working: 'Working…',
+        runningNow: 'Running',
+        waiting: 'Waiting',
+        finished: 'Finished',
         cancel: 'Cancel',
         confirm: 'Confirm',
         archivedBadge: 'Archived',
@@ -513,10 +519,14 @@ window.__ModuleLoader__.load({
       '.st-ghead:hover .st-gactions,.st-ghead:focus-within .st-gactions{display:flex}',
       '.st-srow{display:flex;align-items:center;gap:6px;height:32px;padding:0 4px 0 28px;border-radius:6px;color:var(--dsw-alias-label-secondary);cursor:default;user-select:none;outline:none}',
       '.st-srow:hover{background:var(--dsw-alias-bg-layer-2)}',
-      '.st-srow[data-active="true"]{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}',
+      '.st-srow[data-active="true"]{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);box-shadow:inset 2px 0 0 var(--dsw-alias-brand-primary)}',
+      '.st-srow[data-active="true"] .st-srow-title{font-weight:500}',
       '.st-srow:focus-visible{box-shadow:inset 0 0 0 1px var(--dsw-alias-brand-primary)}',
       '.st-srow-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--dsw-alias-label-primary)}',
       '.st-srow-time{flex:none;font-size:11px;color:var(--dsw-alias-label-secondary);opacity:.85}',
+      '.st-srow-time[data-state="running"]{color:var(--dsw-alias-brand-primary);font-weight:500;opacity:1}',
+      '.st-srow-time[data-state="pending"]{color:var(--dsw-alias-state-warn-primary);font-weight:500;opacity:1}',
+      '.st-srow-time[data-state="done"]{color:var(--dsw-alias-state-success-primary);font-weight:500;opacity:1}',
       '.st-srow-actions{display:none;align-items:center;gap:13px}',
       '.st-srow:hover .st-srow-actions,.st-srow:focus-within .st-srow-actions{display:flex}',
       '.st-srow:hover .st-srow-time,.st-srow:focus-within .st-srow-time{display:none}',
@@ -524,9 +534,13 @@ window.__ModuleLoader__.load({
       '.st-icon:hover{color:var(--dsw-alias-label-primary)}',
             '.st-more{display:block;margin:1px 0 3px 28px;padding:2px 4px;border:0;border-radius:4px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;text-align:left;cursor:pointer;opacity:.85}',
       '.st-more:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1)}',
-      '.st-dot{flex:none;width:6px;height:6px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--dsw-alias-state-idle-primary);opacity:.7}',
-      '.st-dot[data-state="running"]{background:var(--dsw-alias-brand-primary);box-shadow:none;opacity:1}',
+      '.st-dot{flex:none;width:6px;height:6px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--dsw-alias-state-idle-primary);opacity:.5}',
+      '.st-dot[data-state="running"]{position:relative;background:var(--dsw-alias-brand-primary);box-shadow:none;opacity:1}',
+      '.st-dot[data-state="running"]::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--dsw-alias-brand-primary);animation:st-dot-ping 1.6s ease-out infinite}',
       '.st-dot[data-state="pending"]{background:var(--dsw-alias-state-warn-primary);box-shadow:none;opacity:1}',
+      '.st-dot[data-state="done"]{background:var(--dsw-alias-state-success-primary);box-shadow:none;opacity:1}',
+      '@keyframes st-dot-ping{0%{transform:scale(.6);opacity:.8}70%,100%{transform:scale(1.5);opacity:0}}',
+      '@media (prefers-reduced-motion: reduce){.st-dot[data-state="running"]::after{animation:none;opacity:0}}',
       '.st-side-empty{padding:24px 10px;text-align:center;font-size:12px;color:var(--dsw-alias-label-secondary)}',
     ].join('\n')
 
@@ -556,7 +570,13 @@ window.__ModuleLoader__.load({
       const { row, pinned, active, status, t, onOpen, onHide, onPin, getTriggerProps, useSessionAccess } = props
       const allowed = useSessionAccess(row.id, pinned ? 'workspace/unpinSession' : 'workspace/pinSession')
       const target = { kind: 'session', value: { sessionId: row.id, displayTitle: row.title } }
-      const state = status && status.pendingInteraction ? 'pending' : status && status.running ? 'running' : 'idle'
+      const state = status && status.pendingInteraction ? 'pending'
+        : status && status.running ? 'running'
+          : status && status.completionUnread ? 'done' : 'idle'
+      const meta = state === 'running'
+        ? t('runningNow')
+        : state === 'pending' ? t('waiting')
+          : state === 'done' ? t('finished') : relativeTime(Date.now(), row.updatedAt, currentLang())
       const trigger = getTriggerProps
         ? getTriggerProps(target, {
           onKeyDown(event) {
@@ -573,6 +593,7 @@ window.__ModuleLoader__.load({
           ...trigger,
           className: 'st-srow',
           'data-active': active ? 'true' : 'false',
+          'aria-current': active ? 'true' : undefined,
           role: 'button',
           tabIndex: 0,
           title: row.title,
@@ -582,7 +603,7 @@ window.__ModuleLoader__.load({
         },
         h(StatusDot, { state }),
         h('span', { className: 'st-srow-title' }, row.blank ? t('blankTitle') : row.title),
-        h('span', { className: 'st-srow-time' }, relativeTime(Date.now(), row.updatedAt, currentLang())),
+        h('span', { className: 'st-srow-time', 'data-state': state }, meta),
         h(
           'span',
           { className: 'st-srow-actions' },
@@ -915,6 +936,7 @@ window.__ModuleLoader__.load({
           archived: archived.has(id),
           running: status ? status.running === true : summary.running === true,
           pending: status ? Boolean(status.pendingInteraction) : false,
+          done: status ? Boolean(status.completionUnread) : false,
           blank: summary.blank === true,
           updatedAt: summary.updatedAt || 0,
         })
@@ -953,6 +975,11 @@ window.__ModuleLoader__.load({
     function SessionItem(props) {
       const { row, t, onOpen, onArchive, onUnarchive, getTriggerProps } = props
       const target = { kind: 'session', value: { sessionId: row.id, displayTitle: row.title } }
+      const state = row.pending ? 'pending' : row.running ? 'running' : row.done ? 'done' : 'idle'
+      const meta = state === 'running'
+        ? t('runningNow')
+        : state === 'pending' ? t('waiting')
+          : state === 'done' ? t('finished') : relativeTime(Date.now(), row.updatedAt, currentLang())
       const trigger = getTriggerProps
         ? getTriggerProps(target, {
           onKeyDown(event) {
@@ -979,8 +1006,8 @@ window.__ModuleLoader__.load({
         h(Avatar, { label: row.workspaceTitle || row.title }),
         h('span', { className: 'st-item-title' }, row.blank ? t('blankTitle') : row.title),
         row.archived ? h('span', { className: 'st-item-badge' }, t('archivedBadge')) : null,
-        row.running ? h('span', { className: 'st-dot', 'data-state': 'running' }) : null,
-        h('span', { className: 'st-item-time' }, relativeTime(Date.now(), row.updatedAt, currentLang())),
+        state === 'idle' ? null : h(StatusDot, { state }),
+        h('span', { className: 'st-item-time', 'data-state': state }, meta),
         h(
           'span',
           { className: 'st-item-actions' },
@@ -1391,15 +1418,22 @@ window.__ModuleLoader__.load({
       '.st-item-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}',
       '.st-item-badge{flex:none;font-size:10px;padding:1px 6px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary)}',
       '.st-item-time{flex:none;font-size:11px;color:var(--dsw-alias-label-secondary)}',
+      '.st-item-time[data-state="running"]{color:var(--dsw-alias-brand-primary);font-weight:500}',
+      '.st-item-time[data-state="pending"]{color:var(--dsw-alias-state-warn-primary);font-weight:500}',
+      '.st-item-time[data-state="done"]{color:var(--dsw-alias-state-success-primary);font-weight:500}',
       '.st-item-actions{flex:none;display:none;align-items:center;gap:2px}',
       '.st-item:hover .st-item-actions,.st-item:focus-within .st-item-actions{display:flex}',
       '.st-item:hover .st-item-time,.st-item:focus-within .st-item-time{display:none}',
       '.st-icon-sm{width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;padding:0;background:transparent;appearance:none;-webkit-appearance:none;color:var(--dsw-alias-label-secondary);cursor:pointer}',
       '.st-icon-sm:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2)}',
       '.st-icon-danger:hover{color:var(--dsw-alias-state-error-primary)}',
-      '.st-dot{flex:none;width:6px;height:6px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--dsw-alias-state-idle-primary);opacity:.7}',
-      '.st-dot[data-state="running"]{background:var(--dsw-alias-brand-primary);box-shadow:none;opacity:1}',
+      '.st-dot{flex:none;width:6px;height:6px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--dsw-alias-state-idle-primary);opacity:.5}',
+      '.st-dot[data-state="running"]{position:relative;background:var(--dsw-alias-brand-primary);box-shadow:none;opacity:1}',
+      '.st-dot[data-state="running"]::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--dsw-alias-brand-primary);animation:st-dot-ping 1.6s ease-out infinite}',
       '.st-dot[data-state="pending"]{background:var(--dsw-alias-state-warn-primary);box-shadow:none;opacity:1}',
+      '.st-dot[data-state="done"]{background:var(--dsw-alias-state-success-primary);box-shadow:none;opacity:1}',
+      '@keyframes st-dot-ping{0%{transform:scale(.6);opacity:.8}70%,100%{transform:scale(1.5);opacity:0}}',
+      '@media (prefers-reduced-motion: reduce){.st-dot[data-state="running"]::after{animation:none;opacity:0}}',
       '.st-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 8px;color:var(--dsw-alias-label-secondary);font-size:12px;text-align:center}',
       '.st-empty-text{opacity:.85}',
       '.st-btn{height:30px;padding:0 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}',

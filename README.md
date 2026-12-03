@@ -4,7 +4,7 @@
 
 A native-looking session sidebar for DeepSeek Harness: closing a session hides it locally (never archives), an All sessions page manages archive state, and workspace groups with no visible session hide themselves.
 
-> 当前版本 **1.8.1**，在 DeepSeek Harness **0.2.2-rc.5**（Desktop）上开发并验证。客户端 API 仍在演进，升级宿主后建议重新验收。
+> 当前版本 **1.9.0**，在 DeepSeek Harness **0.2.2-rc.5**（Desktop）上开发并验证。客户端 API 仍在演进，升级宿主后建议重新验收。
 
 ## 功能
 
@@ -12,6 +12,7 @@ A native-looking session sidebar for DeepSeek Harness: closing a session hides i
 
 - 工作区分组：折叠箭头、文件夹图标、名称；悬停显示「＋ 新建会话」和「⋯ 工作区菜单」；折叠状态保存在本机。
 - 会话行：状态点、标题、相对时间；悬停时显示 `⋯`（官方会话菜单，含归档）、置顶/取消置顶、`×`。
+- 状态区分：当前会话左侧品牌色竖条 + 加粗标题；执行中为品牌色脉冲点，时间换成「执行中」；待处理为警告色点 +「待处理」；执行结束但还没打开时显示成功色点 +「已结束」，打开后恢复为空心点 + 相对时间。
 - 每组默认 5 行，超出显示「展开其余 N 个会话」；搜索时全展开。
 - 当前会话高亮，切换会话时自动展开所在分组。
 - 顶部工具栏：搜索框 +「添加工作区」（走官方目录选择器，创建后直接新建会话）。
@@ -45,8 +46,6 @@ A native-looking session sidebar for DeepSeek Harness: closing a session hides i
 
 ### 从 GitHub（CLI，Web profile）
 
-把 `<owner>` 换成本仓库的 GitHub 用户名：
-
 ```powershell
 dsh plugin --profile web add github:YangYu10410/dsh-session-sidebar
 ```
@@ -55,19 +54,17 @@ Desktop 用户请直接在客户端的 **插件 → 添加插件** 里使用仓�
 
 ### 本地开发
 
+Web profile 可以用 CLI 链接本地目录：
+
 ```powershell
-dsh plugin --profile desktop add link:<本目录的绝对路径>
+dsh plugin --profile web add link:<本目录的绝对路径>
 ```
 
-或直接在 **插件 → 添加插件** 里选择本目录。安装后目录不要删除或移动。
+Desktop 请在 **插件 → 添加插件** 里选择本目录；`desktop` profile 由客户端管理。安装后目录不要删除或移动。
 
 ### npm
 
-npm 包名 `dsh-session-sidebar`，尚未发布。发布后可直接安装：
-
-```powershell
-dsh plugin --profile web add dsh-session-sidebar
-```
+本插件不通过 npm 分发；请从 GitHub 或本地目录安装。
 
 ## 已知限制
 
@@ -88,7 +85,7 @@ dsh plugin --profile web add dsh-session-sidebar
 无需构建步骤。`client.js` 是未编译的经典脚本（`window.__ModuleLoader__.load`），`index.js` 是 Host 半部的空实现。
 
 ```powershell
-# 纯逻辑与渲染冒烟测试（36 条断言）
+# 纯逻辑与渲染冒烟测试（38 条断言）
 node test/run.mjs
 
 # 语法与清单自检

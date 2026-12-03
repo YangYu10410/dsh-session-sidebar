@@ -229,6 +229,11 @@ check('buildRows：空白草稿不进入全部会话页', () => {
   const rows = I.buildRows(blankList, blankState, new Map())
   deepEq(rows.map((row) => row.id), ['real'])
 })
+check('buildRows：运行结束未查看的行标记 done', () => {
+  const statuses = new Map([['real', { running: false, pendingInteraction: undefined, completionUnread: true }]])
+  const rows = I.buildRows(blankList, blankState, statuses)
+  assert.equal(rows[0].done, true)
+})
 check('buildSidebarGroups：过滤归档/隐藏/子智能体/未激活空白', () => {
   const groups = I.buildSidebarGroups(sideList, sideWorkspaces, ['s2'], null, '')
   // w2 没有可见会话，空组已不再展示。
@@ -278,6 +283,26 @@ check('渲染冒烟：侧栏不抛错', () => {
   const tree = I.WorkspaceSidebar({
     useSessions: (select) => select(sideList),
     useSessionStatus: (select) => select(new Map()),
+    useWorkspaces: (select) => select(sideWorkspaces),
+    useSessionAccess: () => true,
+    usePanelInfo: (select) => select({ activePanelId: null }),
+    useContextMenu: () => ({ getTriggerProps: () => ({}) }),
+    useSectionScroller: () => ({ bindScrollerRef: () => {} }),
+    renderFactorySlot: () => null,
+    t: (key) => key,
+  })
+  assert.ok(tree, '应返回渲染树')
+})
+
+check('渲染冒烟：执行中/待处理/已结束状态不抛错', () => {
+  I.getSidebarStore().set({ hidden: [], collapsed: [] })
+  const tree = I.WorkspaceSidebar({
+    useSessions: (select) => select(sideList),
+    useSessionStatus: (select) => select(new Map([
+      ['s1', { running: true, pendingInteraction: false }],
+      ['s2', { running: false, pendingInteraction: true }],
+      ['s6', { running: false, pendingInteraction: undefined, completionUnread: true }],
+    ])),
     useWorkspaces: (select) => select(sideWorkspaces),
     useSessionAccess: () => true,
     usePanelInfo: (select) => select({ activePanelId: null }),
