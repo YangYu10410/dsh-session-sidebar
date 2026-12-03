@@ -35,7 +35,7 @@ The sidebar is a native-looking replica; `×` only hides a session from the side
 - The sidebar is a replacement (it shadows `sidebar.workspaces`): shipped hover cards, drag ordering, nested workspace tree, and the view-options menu are not rendered; `Mod+K` (search sessions) and `Mod+O` (add workspace) target the shadowed shipped list and have no visible effect; shipped row-decoration slots are not rendered.
 - Hiding lives only in this browser and is not shared across browser profiles; clearing site data brings closed sessions back.
 - The replica is close to native but not pixel-identical.
-- Icons are inline SVGs from the iconfont export under `icons/`, normalized to `fill: currentColor` so they follow the theme; the source files ship with the package but are not loaded at runtime.
+- Icons are inline SVGs from [Ant Design Icons](https://github.com/ant-design/ant-design-icons) (MIT), normalized to `fill: currentColor` so they follow the theme; the source files ship with the package but are not loaded at runtime. See `NOTICE` for attribution.
 
 ## Uninstall
 

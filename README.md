@@ -4,7 +4,7 @@
 
 A native-looking session sidebar for DeepSeek Harness: closing a session hides it locally (never archives), an All sessions page manages archive state, and workspace groups with no visible session hide themselves.
 
-> 当前版本 **1.9.0**，在 DeepSeek Harness **0.2.2-rc.5**（Desktop）上开发并验证。客户端 API 仍在演进，升级宿主后建议重新验收。
+> 当前版本 **1.9.1**，在 DeepSeek Harness **0.2.2-rc.5**（Desktop）上开发并验证。客户端 API 仍在演进，升级宿主后建议重新验收。
 
 ## 功能
 
@@ -72,7 +72,7 @@ Desktop 请在 **插件 → 添加插件** 里选择本目录；`desktop` profil
 - 隐藏集合只保存在当前浏览器（`localStorage`），换浏览器或清除站点数据后，被 `×` 隐藏的会话会重新出现。
 - 工作区组隐藏期间，它的 `⋯` 菜单（重命名/删除工作区）也暂时不可用；从「全部会话」页打开其中任一非空白会话，或用「新建会话」复用空白草稿即可恢复。
 - 复刻只能贴近原生，不保证像素级一致。
-- 图标为内联 SVG（取自 `icons/` 下的 iconfont 导出，统一 `fill: currentColor` 跟随主题）；发布前请确认这些图标的再分发授权，或替换为自绘图标。
+- 图标为内联 SVG，来自 [Ant Design Icons](https://github.com/ant-design/ant-design-icons)（MIT），统一 `fill: currentColor` 跟随主题；完整许可见 [NOTICE](NOTICE)。
 
 ## 数据与卸载
 
@@ -93,6 +93,10 @@ node test/check.mjs
 ```
 
 测试结果分别写入 `test/.result.txt` 和 `test/.check.txt`。
+
+## 第三方图标
+
+界面图标来自 [Ant Design Icons](https://github.com/ant-design/ant-design-icons)（MIT），版权归 Ant Design 所有；完整许可见 [NOTICE](NOTICE)。
 
 ## License
 

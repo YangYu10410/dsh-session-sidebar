@@ -27,7 +27,7 @@
 
 - 侧栏是**原生外观复刻**（官方 `sidebar.workspaces` 被遮蔽/替换）：官方悬停卡片、拖拽排序、工作区树嵌套、视图选项菜单不渲染；`Mod+K`（搜索会话）/`Mod+O`（添加工作区）没有可见效果。
 - 隐藏集合只保存在当前浏览器（`localStorage`），换浏览器或清除站点数据后，关闭的会话会重新出现。
-- 图标来自 `icons/` 下的 SVG（内联进 `client.js`，统一 `fill: currentColor`）。
+- 图标来自 Ant Design Icons（MIT，源文件在 `icons/`，内联进 `client.js`，统一 `fill: currentColor`；署名见 `NOTICE`）。
 
 ## 卸载
 
@@ -40,6 +40,7 @@ dsh-session-sidebar/
   package.json          # bundle 清单（dsh.bundle.patch + dsh.client）
   README.md             # 仓库主页与安装说明
   LICENSE               # MIT
+  NOTICE                # Ant Design Icons 署名
   cordis.patch.yml      # 插入插件行
   index.js              # Host 半部（空实现）
   client.js             # 浏览器端源码（组件、样式、图标表 ICON_D）

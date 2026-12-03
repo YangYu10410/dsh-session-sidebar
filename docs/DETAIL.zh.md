@@ -35,7 +35,7 @@
 - 侧栏是替换实现（遮蔽官方 `sidebar.workspaces`）：官方悬停卡片、拖拽排序、工作区树嵌套、视图选项菜单不渲染；`Mod+K`（搜索会话）与 `Mod+O`（添加工作区）指向被遮蔽的官方列表，无可见效果；官方行内装饰插槽（如定时任务时钟）不渲染。
 - "隐藏"只存在于本机浏览器，不跨浏览器配置同步；清除站点数据后关闭的会话会重新出现。
 - 复刻只能贴近原生，不保证像素级一致。
-- 图标为内联 SVG（取自 `icons/` 下的 iconfont 导出，统一 `fill: currentColor` 跟随主题；源文件保留在包内，不参与运行时加载）。
+- 图标为内联 SVG（[Ant Design Icons](https://github.com/ant-design/ant-design-icons)，MIT；统一 `fill: currentColor` 跟随主题；源文件保留在包内，不参与运行时加载；署名见 `NOTICE`）。
 
 ## 卸载
 
