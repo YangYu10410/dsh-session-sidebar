@@ -48,7 +48,7 @@ A native-looking session sidebar for DeepSeek Harness: closing a session hides i
 把 `<owner>` 换成本仓库的 GitHub 用户名：
 
 ```powershell
-dsh plugin --profile web add github:<owner>/dsh-session-sidebar
+dsh plugin --profile web add github:YangYu10410/dsh-session-sidebar
 ```
 
 Desktop 用户请直接在客户端的 **插件 → 添加插件** 里使用仓库地址或本地目录；`desktop` profile 由客户端管理，不建议用普通 CLI 修改。安装后在插件页确认启用，并强制刷新页面（`Ctrl+Shift+R`）。

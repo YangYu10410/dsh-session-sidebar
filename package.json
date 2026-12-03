@@ -4,6 +4,14 @@
   "description": "Native-looking sidebar with close-as-local-hide (no archiving), an all-sessions page with archive only, and automatic hiding of workspace groups that have no visible session.",
   "license": "MIT",
   "author": "CHX",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YangYu10410/dsh-session-sidebar.git"
+  },
+  "homepage": "https://github.com/YangYu10410/dsh-session-sidebar#readme",
+  "bugs": {
+    "url": "https://github.com/YangYu10410/dsh-session-sidebar/issues"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
